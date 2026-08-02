@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Jai!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:wght@300;400;600&family=Special+Elite&display=swap');
+
+    :root {
+      --purple-frosting: #8e44ad;
+      --purple-top: #9b59b6;
+      --cake-dark: #2c1d27;
+      --gold-accent: #d4af37;
+      
+      --door-bg-left: linear-gradient(135deg, #4a148c, #310d61);
+      --door-bg-right: linear-gradient(225deg, #4a148c, #310d61);
+      --card-inner-bg: #fdf6e3;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #2b1f31 0%, #110d15 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    /* --- Page Views --- */
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    /* Page 1: Cake View */
+    #page1 {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    #page1.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Page 2: Card View */
+    #page2 {
+      opacity: 0;
+      visibility: hidden;
+      z-index: 1;
+    }
+
+    #page2.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 3;
+    }
+
+    /* --- Header (Page 1) --- */
+    .instruction {
+      color: #e0b0ff;
+      font-weight: 300;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 35px;
+      text-shadow: 0 0 10px rgba(224, 176, 255, 0.4);
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0.6; transform: translateY(-3px); }
+    }
+
+    /* --- Realistic Cake Styling --- */
+    .cake-section {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cake-wrapper {
+      position: relative;
+      width: 220px;
+      height: 160px;
+      margin: 0 auto;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 70%, #b0b0b0 100%);
+      border-radius: 50%;
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      z-index: 1;
+    }
+
+    .cake-body {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 85px;
+      background: linear-gradient(180deg, var(--purple-frosting) 0%, #5b2c6f 80%, var(--cake-dark) 100%);
+      border-radius: 0 0 18px 18px;
+      box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.4), inset -8px 0 12px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .cake-topping {
+      position: absolute;
+      top: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 55px;
+      background: radial-gradient(ellipse at center, #b06ab3 0%, var(--purple-top) 70%, #7d3c98 100%);
+      border-radius: 50%;
+      z-index: 3;
+      box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .drip {
+      position: absolute;
+      background: linear-gradient(180deg, var(--purple-top), #6c3483);
+      border-radius: 0 0 10px 10px;
+      z-index: 3;
+      box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3);
+    }
+    .drip-1 { top: 60px; left: 20px; width: 18px; height: 25px; }
+    .drip-2 { top: 62px; left: 70px; width: 22px; height: 35px; }
+    .drip-3 { top: 61px; left: 130px; width: 16px; height: 28px; }
+    .drip-4 { top: 60px; left: 175px; width: 20px; height: 22px; }
+
+    .candle-container {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .candle {
+      width: 12px;
+      height: 50px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #e8daef,
+        #e8daef 6px,
+        #8e44ad 6px,
+        #8e44ad 12px
+      );
+      border-radius: 3px 3px 1px 1px;
+      box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.3), 0 2px 5px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .wick {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #222;
+    }
+
+    .flame-wrap {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 26px;
+      background: radial-gradient(ellipse at bottom, #ffffff 0%, #ffeb3b 25%, #ff9800 60%, rgba(255, 87, 34, 0) 100%);
+      border-radius: 50% 50% 35% 35%;
+      transform-origin: bottom center;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      filter: drop-shadow(0 0 10px #ff9800) drop-shadow(0 0 20px #ff5722);
+      animation: flicker 0.1s infinite alternate;
+      z-index: 20;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-1deg); }
+      100% { transform: translateX(-50%) scale(1.04) rotate(1deg); }
+    }
+
+    /* --- Fairytale Storybook View (Page 2) --- */
+    .storybook-wrapper {
+      position: relative;
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Floating Fairytale Book Container */
+    .door-card-container {
+      position: relative;
+      width: 320px;
+      height: 460px;
+      perspective: 1200px;
+      cursor: pointer;
+      transform: scale(0.6) translateY(50px) rotateX(15deg);
+      opacity: 0;
+      transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease;
+    }
+
+    /* Book Entrance Transition */
+    #page2.active .door-card-container {
+      opacity: 1;
+      transform: scale(1) translateY(0) rotateX(0deg);
+      animation: fairytaleFloat 4s infinite ease-in-out alternate 1.5s;
+    }
+
+    /* Gentle floating animation like a magical storybook */
+    @keyframes fairytaleFloat {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    /* Inside Card Base */
+    .card-base {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--card-inner-bg);
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 35px 25px;
+      text-align: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Glowing Magical Backlight */
+    .magic-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 50px rgba(224, 176, 255, 0.2);
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      pointer-events: none;
+    }
+
+    .door-card-container.opening .magic-glow {
+      opacity: 1;
+    }
+
+    /* --- The Two Book Doors --- */
+    .door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      z-index: 5;
+      box-sizing: border-box;
+      border: 2px solid var(--gold-accent);
+      transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* Left Door */
+    .door-left {
+      left: 0;
+      background: var(--door-bg-left);
+      border-radius: 12px 0 0 12px;
+      border-right: 1px solid rgba(212, 175, 55, 0.5);
+      transform-origin: left center;
+    }
+
+    /* Right Door */
+    .door-right {
+      right: 0;
+      background: var(--door-bg-right);
+      border-radius: 0 12px 12px 0;
+      border-left: 1px solid rgba(212, 175, 55, 0.5);
+      transform-origin: right center;
+    }
+
+    /* Gold Handles */
+    .door-left::after, .door-right::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      background: var(--gold-accent);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+    }
+    .door-left::after { right: 8px; }
+    .door-right::after { left: 8px; }
+
+    /* Door Text Splitting */
+    .door-text {
+      font-family: 'Cookie', cursive;
+      font-size: 2.5rem;
+      color: var(--gold-accent);
+      white-space: nowrap;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      position: absolute;
+    }
+
+    .door-left .door-text {
+      transform: translateX(25%);
+    }
+
+    .door-right .door-text {
+      transform: translateX(-25%);
+    }
+
+    /* Opening Animation State */
+    .door-card-container.opening .door-left {
+      transform: rotateY(-140deg);
+    }
+
+    .door-card-container.opening .door-right {
+      transform: rotateY(140deg);
+    }
+
+    /* Zoom Effect when Book Opens */
+    .door-card-container.opening {
+      transform: scale(1.05) translateY(-5px) !important;
+      animation: none !important;
+    }
+
+    /* Magical Sparkles Particle Canvas */
+    #sparkleCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Story Message Inside */
+    .title {
+      font-family: 'Cookie', cursive;
+      font-size: 3rem;
+      color: #6c3483;
+      margin: 0 0 15px 0;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+    }
+
+    .wish {
+      font-family: 'Special Elite', cursive;
+      font-size: 1rem;
+      color: #444444;
+      line-height: 1.6;
+      margin: 15px 0;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease 0.7s, transform 0.8s ease 0.7s;
+    }
+
+    .heart-text {
+      font-size: 0.95rem;
+      color: #c0392b;
+      font-weight: 600;
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease 0.9s, transform 0.8s ease 0.9s;
+    }
+
+    /* Story Text Revealed on Opening */
+    .door-card-container.opening .title,
+    .door-card-container.opening .wish,
+    .door-card-container.opening .heart-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: 1px solid rgba(108, 52, 131, 0.3);
+      color: #6c3483;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .close-btn:hover {
+      background: rgba(108, 52, 131, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: Cake View -->
+  <div class="page" id="page1">
+    <div class="cake-section" id="cakeSection">
+      <p class="instruction">Tap the cake to make a wish! 🕯️</p>
+      
+      <div class="cake-wrapper">
+        <div class="candle-container">
+          <div class="candle">
+            <div class="wick"></div>
+            <div class="flame-wrap" id="flame"></div>
+          </div>
+        </div>
+        <div class="cake-topping"></div>
+        <div class="drip drip-1"></div>
+        <div class="drip drip-2"></div>
+        <div class="drip drip-3"></div>
+        <div class="drip drip-4"></div>
+        <div class="cake-body"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Fairytale Storybook View -->
+  <div class="page" id="page2">
+    <canvas id="sparkleCanvas"></canvas>
+    <div class="storybook-wrapper">
+      
+      <div class="door-card-container" id="doorContainer">
+        <div class="magic-glow"></div>
+        
+        <!-- Left Door -->
+        <div class="door door-left">
+          <span class="door-text">Happy</span>
+        </div>
+
+        <!-- Right Door -->
+        <div class="door door-right">
+          <span class="door-text">Birthday</span>
+        </div>
+
+        <!-- Inside Fairytale Card Message -->
+        <div class="card-base">
+          <button class="close-btn" id="closeDoor">Back</button>
+          <h1 class="title">HAPPY BIRTHDAY Jai! 🎉</h1>
+          <p class="wish">Wishing you all the happiness and love you truly deserve.</p>
+          <p class="heart-text">I'm always here for you no matter what happens. ❤️</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cakeSection = document.getElementById('cakeSection');
+    const flame = document.getElementById('flame');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const doorContainer = document.getElementById('doorContainer');
+    const closeDoorBtn = document.getElementById('closeDoor');
+
+    let isBlownOut = false;
+
+    // Tap Cake to Blow Candle & Change Page
+    cakeSection.addEventListener('click', () => {
+      if (!isBlownOut) {
+        // 1. Blow out flame
+        flame.style.opacity = '0';
+        flame.style.transform = 'translateX(-50%) scale(0)';
+        isBlownOut = true;
+
+        // 2. Transition to Storybook Page
+        setTimeout(() => {
+          page1.classList.add('hidden');
+          page2.classList.add('active');
+
+          // 3. Automatically open fairytale doors with a movie delay
+          setTimeout(() => {
+            doorContainer.classList.add('opening');
+            createSparkles();
+          }, 1000);
+
+        }, 500);
+      }
+    });
+
+    // Tap card/doors to toggle open/close
+    doorContainer.addEventListener('click', (e) => {
+      if (e.target.id !== 'closeDoor') {
+        doorContainer.classList.toggle('opening');
+        if (doorContainer.classList.contains('opening')) {
+          createSparkles();
+        }
+      }
+    });
+
+    // Close Card & Reset back to Page 1
+    closeDoorBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      
+      doorContainer.classList.remove('opening');
+
+      setTimeout(() => {
+        page2.classList.remove('active');
+        page1.classList.remove('hidden');
+        
+        setTimeout(() => {
+          flame.style.opacity = '1';
+          flame.style.transform = 'translateX(-50%) scale(1)';
+          isBlownOut = false;
+        }, 300);
+
+      }, 800);
+    });
+
+    /* --- Magical Sparkle Effect Canvas --- */
+    const canvas = document.getElementById('sparkleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createSparkles() {
+      particles = [];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: centerX,
+          y: centerY,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6 - 1,
+          size: Math.random() * 4 + 2,
+          color: `hsl(${Math.random() * 50 + 40}, 100%, 75%)`,
+          alpha: 1,
+          decay: Math.random() * 0.02 + 0.008
+        });
+      }
+    }
+
+    function animateSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(index, 1);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      requestAnimationFrame(animateSparkles);
+    }
+    animateSparkles();
+  </script>
+
+</body>
+</html>
